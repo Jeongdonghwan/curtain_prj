@@ -69,7 +69,10 @@ def main(out, state_path):
     for blk in re.findall(r'<url>(.*?)</url>', src, re.S):
         g = lambda tag: (re.search(rf'<{tag}>(.*?)</{tag}>', blk, re.S) or [None, ''])[1].strip()
         urls.append((html.unescape(g('loc')), g('lastmod'), float(g('priority') or 0.5)))
-    build_time = Counter(l for _, l, _ in urls).most_common(1)[0][0] if urls else ''
+    # 빌드 시각 = 시·분·초가 있는 lastmod 가운데 가장 흔한 값. 자정(T00:00:00)으로 찍힌 것은 sitemap.ts 가 정한 날짜라 빌드 시각으로 보지 않는다
+    #   (2026-12-02 말투 실험: B 묶음 1.1만 쪽이 같은 날짜라 '가장 흔한 값'으로 잡혀 날짜가 지워졌다)
+    stamped = Counter(l for _, l, _ in urls if l and 'T00:00:00' not in l)
+    build_time = stamped.most_common(1)[0][0] if stamped else ''
     state = json.load(open(state_path, encoding='utf-8')) if os.path.exists(state_path) else {}
     today = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date().isoformat()  # KST
     site_ts = os.path.join(proj, 'lib', 'site.ts')
