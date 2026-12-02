@@ -171,3 +171,11 @@ curtainmaster.co.kr(커튼명장)을 바탕으로 한 메인 홈 + 서울·경�
 
 ## title 규칙 (2026-11-24)
 title = `{키워드} {h1 수식어} | 커튼명장` — 앞부분은 h1 글자와 같다(`lib/site.ts` `kwTitle`, 키워드+수식어 40자 넘으면 수식어 생략). og:title·RSS 도 같은 값. 점검 `OPEN_WAVE=38 npx tsx scripts/meta_check.ts`(3분쯤): 열린 24,879쪽 title 중복 0·40자 초과 0(전체 40자 이하 — 넘으면 상호를 뺌: 2,813쪽, og:site_name 에는 상호), 수식어 빠진 것 544쪽(단지 이름이 긴 동). 같은 날 description 45자 미만 58쪽·겹친 공백 30쪽도 고쳐 범위 밖 0.
+
+## 말투 비교 실험 (2026-12-02~, 사용자 결정)
+- 키워드 페이지를 주소 해시로 반씩 나눔: **A = 기존 '~합니다' 문장 그대로(11,598쪽)**, **B = 본문 문장 끝맺음의 60%쯤을 '~해요'로(11,824쪽)**. 시도·구·시군·동·읍면, 기존 단어·새 축 모두 거의 반반.
+- B 에서 바뀌는 것은 본문 문장의 끝맺음뿐이다. title·h1·description·소제목·질문·표·정보 칸·사실은 A 와 같다(한 가지만 다르게 해서 비교하려는 것). 봄날애커튼(bomnal_prj)은 문장 자체를 다시 쓴 별도 실험.
+- 코드: `lib/tone.ts`(`isToneB(slug)`, 끝맺음 바꿈표, `TONE_DATE`) → `compose()`·`composeAxis()` 반환값에 적용. 사이트맵 lastmod 는 B 만 2026-12-02, A 는 그대로. `UPDATED`(바닥글 최종 수정)는 올리지 않음 — A 가 안 바뀌었기 때문.
+- 확인: `OPEN_WAVE=38 npx tsx scripts/tone_group.ts`(묶음 크기·끝맺음별 바뀜), `… tone_group.ts 영통동-커튼`(그 주소의 묶음과 실제 본문), `… tone_group.ts --list > tone-b.txt`(B 주소 목록).
+- 결과 보는 법(3~4주 뒤): 서버 nginx 로그에서 Yeti·Googlebot 방문 수와 검색 유입(referer)을 B 목록에 든 주소 / 아닌 주소로 나눠 센다. 서치콘솔은 페이지별 노출·클릭을 내려받아 같은 목록으로 나눈다.
+- 끝낼 때: 이긴 쪽으로 통일하려면 `isToneB` 를 항상 true/false 로 바꾸고 그날 `UPDATED` 를 올린다.
