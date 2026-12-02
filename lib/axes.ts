@@ -2,6 +2,7 @@
 // 기존 compose.ts(9단어)와 섹션 구성이 다르다: 축마다 소제목·표·질문·사진 세트가 다르고, 같은 틀에 단어만 바꿔 넣지 않는다.
 // 사실 근거: data/products.json(공식몰 상품·가격), data/regions-sg.json(주거 형태·창·많이 맞추는 공간), data/dong-apts.json(K-apt 단지: 사용승인·세대·복도·최고층, 행안부 세대).
 // 만들지 않는 것: 창 방향·시공 건수·통계·수상·보증. 단열·결로·차단 효과는 숫자 없이 원리로만 말한다. 블라인드 가격은 쓰지 않는다.
+import { isToneB, toneB } from './tone';
 import { Page, Product, PRODUCTS, ALL_PAGES, OPEN_PAGES, factsOf, aptsOf, Complex } from './data';
 import { BRAND, CONTACT, FACTS, kwTitle } from './site';
 import { j } from './ko';
@@ -772,7 +773,8 @@ const W: Record<string, Word> = {
 export const AXIS_WORD_LIST = Object.keys(W);
 
 // ---- 조합 ----
-export function composeAxis(p: Page) {
+export const composeAxis = (p: Page) => { const c = composeAxis0(p); return isToneB(p.slug) ? toneB(c, p.slug) : c; };  // 말투 비교 실험(lib/tone.ts)
+function composeAxis0(p: Page) {
   const s = p.slug; const axis = AXIS_WORDS[p.word]; const w = W[p.word];
   const f = factsOf(p);
   const dongLevel = p.level === '동' || p.level === '읍면';

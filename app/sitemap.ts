@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL, UPDATED } from '../lib/site';
+import { isToneB, TONE_DATE } from '../lib/tone';
 import { getPosts, postEncPath } from '../lib/blog';
 import { OPEN_PAGES, pageEncodedPath, inSitemap } from '../lib/data';
 import drip from '../data/drip.json';
@@ -17,6 +18,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/about/`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE_URL}/blog/`, lastModified: now, changeFrequency: 'daily', priority: 0.8 },
     ...getPosts().map((p) => ({ url: `${SITE_URL}${postEncPath(p)}`, lastModified: new Date(p.date), changeFrequency: 'monthly' as const, priority: 0.7 })),
-    ...OPEN_PAGES.filter(inSitemap).map((p) => ({ url: `${SITE_URL}${pageEncodedPath(p)}`, lastModified: opened(p.wave), changeFrequency: 'monthly' as const, priority: p.level === '동' || p.level === '읍면' ? 0.6 : 0.8 })),
+    ...OPEN_PAGES.filter(inSitemap).map((p) => ({ url: `${SITE_URL}${pageEncodedPath(p)}`, lastModified: isToneB(p.slug) ? new Date(Math.max(+opened(p.wave), Date.parse(TONE_DATE))) : opened(p.wave), changeFrequency: 'monthly' as const, priority: p.level === '동' || p.level === '읍면' ? 0.6 : 0.8 })),
   ];
 }

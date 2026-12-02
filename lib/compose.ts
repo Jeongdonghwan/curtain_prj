@@ -5,6 +5,7 @@
 import { Page, Product, PRODUCTS, ALL_PAGES, OPEN_PAGES, factsOf, aptsOf } from './data';
 import { BRAND, CONTACT, FACTS, BUSINESS, kwTitle } from './site';
 import { j } from './ko';
+import { isToneB, toneB } from './tone';
 import { pick, rotate, wordLayer, CTA, STEPS_HEADING, LIGHT_SUB, PRODUCTS_HEADING, REGION_CHECK, SPEC2, type Ctx } from './words';
 
 type Topic = 'curtain' | 'blackout' | 'blind' | 'motor';
@@ -34,7 +35,9 @@ const HOME_CASES = [8, 9, 10, 11, 12, 13, 14, 15, 46, 47, 48, 49, 50, 51, 52, 53
 const BIZ_CASES = [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44];
 const BLIND_CASES = [12, 14, 16, 17, 19, 27, 33, 34, 35, 36, 38, 41, 48];
 
-export function compose(p: Page) {
+// 말투 비교 실험(lib/tone.ts): 주소 해시로 반은 기존 문장 그대로(A), 반은 끝맺음을 '~해요'로 섞는다(B)
+export const compose = (p: Page) => { const c = compose0(p); return isToneB(p.slug) ? toneB(c, p.slug) : c; };
+function compose0(p: Page) {
   const s = p.slug;
   const t = topicOf(p.word);
   const f = factsOf(p);
