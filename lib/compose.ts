@@ -37,6 +37,8 @@ const BLIND_CASES = [12, 14, 16, 17, 19, 27, 33, 34, 35, 36, 38, 41, 48];
 
 // 말투 비교 실험(lib/tone.ts): 주소 해시로 반은 기존 문장 그대로(A), 반은 끝맺음을 '~해요'로 섞는다(B)
 export const compose = (p: Page) => { const c = compose0(p); return isToneB(p.slug) ? toneB(c, p.slug) : c; };
+// 캐러셀 ListItem 썸네일 = 그 페이지 og 사진 (네이버 캐러셀은 image 필수)
+export const pageImage = (p: Page) => `/images/ba-${compose(p).baKey}-after.webp`;
 function compose0(p: Page) {
   const s = p.slug;
   const t = topicOf(p.word);

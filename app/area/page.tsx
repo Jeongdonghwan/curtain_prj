@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { OPEN_PAGES, pagePath, pageEncodedPath } from '../../lib/data';
+import { pageImage } from '../../lib/compose';
 import { pageListJsonLd } from '../../lib/jsonld';
 import { BRAND } from '../../lib/site';
 import { JsonLd } from '../../components/Common';
@@ -25,7 +26,7 @@ export default function AreaIndex() {
   return (
     <main>
       <div className="wrap content page-top">
-        <JsonLd data={pageListJsonLd('서울·경기 지역별 커튼·블라인드', pages.slice(0, 500).map((x) => ({ name: x.kw, path: pageEncodedPath(x) })))} />
+        <JsonLd data={pageListJsonLd('서울·경기 지역별 커튼·블라인드', pages.slice(0, 500).map((x) => ({ name: x.kw, path: pageEncodedPath(x), image: pageImage(x) })))} />
         <p className="hero-label dark">AREA</p>
         <h1 className="page-title">서울·경기 지역별 안내</h1>
         <p className="prose-p">{BRAND} 커튼·블라인드 지역 안내 페이지입니다. 시·군·구 페이지 {pages.length.toLocaleString()}개{dongCount ? `와 동·읍면 페이지 ${dongCount.toLocaleString()}개` : ''}가 열려 있고, 동네별 안내는 각 시·군·구 페이지의 동네별 표에서 이어집니다.</p>

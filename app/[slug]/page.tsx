@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { OPEN_PAGES, getPage, pagePath, pageEncodedPath, canonicalPath, related, Page } from '../../lib/data';
-import { compose } from '../../lib/compose';
+import { compose, pageImage } from '../../lib/compose';
 import { composeAxis, isAxisPage, Section } from '../../lib/axes';
 import { breadcrumbJsonLd, faqJsonLd, pageListJsonLd } from '../../lib/jsonld';
 import { BRAND } from '../../lib/site';
@@ -114,7 +114,7 @@ function AxisPage({ p }: { p: Page }) {
       <JsonLd data={[
         breadcrumbJsonLd([{ name: '홈', path: '/' }, { name: '지역', path: '/area/' }, { name: p.kw, path }]),
         faqJsonLd(c.faq),
-        pageListJsonLd(`${p.kw} 관련 페이지`, [...rel.samePlace, ...rel.sameWord, ...rel.wider].map((x) => ({ name: x.kw, path: pageEncodedPath(x) }))),
+        pageListJsonLd(`${p.kw} 관련 페이지`, [...rel.samePlace, ...rel.sameWord, ...rel.wider].map((x) => ({ name: x.kw, path: pageEncodedPath(x), image: pageImage(x) }))),
       ]} />
       <section className="hero">
         <img className="hero-bg" src={`/images/ba-${c.heroKey}-after.webp`} alt={`${c.area} ${p.word} 시공 사진`} fetchPriority="high" />
@@ -156,7 +156,7 @@ export default function KeywordPage({ params }: { params: { slug: string } }) {
       <JsonLd data={[
         breadcrumbJsonLd([{ name: '홈', path: '/' }, { name: '지역', path: '/area/' }, { name: p.kw, path }]),
         faqJsonLd(c.faq),
-        pageListJsonLd(`${p.kw} 관련 페이지`, [...rel.samePlace, ...rel.sameWord, ...rel.wider].map((x) => ({ name: x.kw, path: pageEncodedPath(x) }))),
+        pageListJsonLd(`${p.kw} 관련 페이지`, [...rel.samePlace, ...rel.sameWord, ...rel.wider].map((x) => ({ name: x.kw, path: pageEncodedPath(x), image: pageImage(x) }))),
       ]} />
 
       <section className="hero">

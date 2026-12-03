@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { PRODUCTS, pagePath, pageEncodedPath, regionHubs } from '../lib/data';
-import { BA_KEYS } from '../lib/compose';
+import { BA_KEYS, pageImage } from '../lib/compose';
 import { BRAND, CONTACT, FACTS } from '../lib/site';
 import { faqJsonLd, pageListJsonLd } from '../lib/jsonld';
 import { Actions, BeforeAfter, CallButton, IconArrow, JsonLd, LightScale, SectionHead } from '../components/Common';
@@ -29,7 +29,7 @@ export default function Home() {
   ];
   return (
     <main>
-      <JsonLd data={[faqJsonLd(FAQ), pageListJsonLd('서울·경기 지역별 커튼', hubs.flatMap((h) => h.pages).slice(0, 30).map((x) => ({ name: x.kw, path: pageEncodedPath(x) })))]} />
+      <JsonLd data={[faqJsonLd(FAQ), pageListJsonLd('서울·경기 지역별 커튼', hubs.flatMap((h) => h.pages).slice(0, 30).map((x) => ({ name: x.kw, path: pageEncodedPath(x), image: pageImage(x) })))]} />
       <section className="hero hero-home">
         <img className="hero-bg" src="/images/ba-f-after.webp" alt="커튼명장 거실 쉬폰 커튼 시공 사진" fetchPriority="high" />
         <div className="wrap">

@@ -9,6 +9,7 @@ cd "$(dirname "$0")/.."
 rm -rf ./out
 OPEN_WAVE=$WAVE SITE_URL=$URL npx next build
 grep -q "$URL" out/sitemap.xml || { echo "sitemap에 주소가 없음"; exit 1; }
+python -I scripts/rss_posts.py out   # RSS = 블로그 글 최신 50편·본문 전체 (네이버 RSS 가이드, 2026-12-03)
 REMOTE=$(git remote get-url origin)
 # deploy 브랜치를 파일 내용(blob) 없이 받는다 — 트리만 있으면 바뀐 파일을 가릴 수 있다. 처음이면 빈 저장소
 rm -rf .deploy && mkdir .deploy
