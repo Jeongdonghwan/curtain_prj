@@ -7,7 +7,7 @@ import path from 'node:path';
 // time(선택, 'HH:MM'): 같은 날 안에서 공개 시각. 없으면 00:00 → 그날 첫 빌드부터 보임. 오후 글은 `time: 14:00`
 export type Post = { slug: string; title: string; description: string; keyword: string; date: string; time: string; sections: { h: string; p: string[]; list: string[] }[] };
 
-const DIR = path.join(process.cwd(), 'content', 'blog');
+const DIR = path.join(process.cwd(), 'content', process.env.WEBBLOG ? 'webblog' : 'blog') /* WEBBLOG=1: 서브도메인 블로그(scripts/deploy_blog.sh) */;
 // 'YYYY-MM-DDTHH:MM' (KST). BUILD_DATE 가 날짜만이면 그날 00:00 기준
 const now = () => process.env.BUILD_DATE || new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 16);
 

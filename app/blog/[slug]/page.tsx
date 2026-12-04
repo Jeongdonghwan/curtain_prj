@@ -16,7 +16,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const p = getPost(params.slug);
   if (!p) return { robots: { index: false } };
   const url = postEncPath(p);
-  return { title: `${p.title} | ${BRAND}`, description: p.description, alternates: { canonical: url },
+  return { title: process.env.WEBBLOG && `${p.title} | ${BRAND}`.length > 40 ? p.title : `${p.title} | ${BRAND}`, description: p.description, alternates: { canonical: url },
     openGraph: { type: 'article', title: p.title, description: p.description, url, publishedTime: p.date, images: [postImage(p)] } };
 }
 
