@@ -23,10 +23,10 @@ const FAQ = [
 ];
 
 // WEBBLOG=1(서브도메인 블로그) 빌드: 메인 첫 화면 + 바로 아래 최근 글. webblog_out.py 가 data-webblog-home 이 있는 index.html 만 남긴다
-const homeMeta = blogMeta('blog-home', `${BRAND} 블로그, 고르기 전에 읽는 글`, '');
+const homeMeta = blogMeta('blog-home', '서울·수원·용인·성남·고양 맞춤커튼 | 커튼명장', '');
 export const metadata: Metadata = process.env.WEBBLOG ? {
-  title: `${BRAND} 블로그 | 커튼·블라인드 고르는 법`,
-  description: `${BRAND}이 쓰는 커튼·블라인드 글. 지역별 시공, 제품 고르는 법, 견적과 실측 전에 알아 둘 것을 정리합니다.`,
+  title: '서울·수원·용인·성남·고양 맞춤커튼 | 커튼명장',
+  description: '서울·수원·용인·성남·고양·화성 맞춤 커튼·블라인드 고르기 전에 읽는 글. 원단·레일 고르는 법, 실측과 견적을 커튼명장이 정리합니다.',
   alternates: { canonical: '/', types: homeMeta.rss },
   openGraph: { url: '/', images: homeMeta.images },
   twitter: homeMeta.twitter,
@@ -86,7 +86,7 @@ export default function Home() {
           <div className="hero-copy">
             <p className="hero-label">CURTAIN MASTER · SEOUL · GYEONGGI</p>
             <h1 className="hero-title"><span>창 크기에 맞춰,</span><span>3일 만에 도착하는 커튼</span></h1>
-            <p className="hero-lead">{BRAND}는 형상기억 맞춤제작 커튼과 블라인드를 만듭니다. 가로 사이즈만 고르면 높이는 상담으로 맞추고, 국내 맞춤제작 {FACTS.leadDays}합니다.</p>
+            <p className="hero-lead">{BRAND}은 형상기억 맞춤제작 커튼과 블라인드를 만듭니다. 가로 사이즈만 고르면 높이는 상담으로 맞추고, 국내 맞춤제작 {FACTS.leadDays}합니다.</p>
             <Actions />
           </div>
         </div>
