@@ -23,10 +23,10 @@ const FAQ = [
 ];
 
 // WEBBLOG=1(서브도메인 블로그) 빌드: 메인 첫 화면 + 바로 아래 최근 글. webblog_out.py 가 data-webblog-home 이 있는 index.html 만 남긴다
-const homeMeta = blogMeta('blog-home', '서울·수원·용인·성남·고양 맞춤커튼 | 커튼명장', '');
+const homeMeta = blogMeta('blog-home', '서울·수원·용인·성남·고양 블라인드·암막커튼·거실커튼 | 커튼명장', '');
 export const metadata: Metadata = process.env.WEBBLOG ? {
-  title: '서울·수원·용인·성남·고양 맞춤커튼 | 커튼명장',
-  description: '서울·수원·용인·성남·고양·화성 맞춤 커튼·블라인드 고르기 전에 읽는 글. 원단·레일 고르는 법, 실측과 견적을 커튼명장이 정리합니다.',
+  title: '서울·수원·용인·성남·고양 블라인드·암막커튼·거실커튼 | 커튼명장',
+  description: '서울·수원·용인·성남·고양 블라인드·암막커튼·거실커튼·쉬폰커튼·맞춤커튼·롤스크린·콤비블라인드. 평균 3일 이내 출고, 레일포함 풀세트, 커튼명장',
   alternates: { canonical: '/', types: homeMeta.rss },
   openGraph: { url: '/', images: homeMeta.images },
   twitter: homeMeta.twitter,
