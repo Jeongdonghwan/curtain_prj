@@ -43,6 +43,8 @@ def main(out, main_url, blog_url):
             if f == 'index.txt': os.remove(p); continue
             if not f.endswith('.html'): continue
             h = relink(slim(open(p, encoding='utf-8').read()), main_url)
+            if 'application/rss+xml' not in h[:h.find('</head>')]:   # 쪽마다 RSS 연결(페이지 alternates 가 레이아웃 것을 덮어쓰는 경우)
+                h = h.replace('</head>', f'<link rel="alternate" type="application/rss+xml" href="{blog_url}/rss.xml"/></head>', 1)
             open(p, 'w', encoding='utf-8', newline='\n').write(h)
             rel = os.path.relpath(root, out).replace(os.sep, '/')
             if rel == 'about' and f == 'index.html': urls.append((blog_url + '/about/', '')); continue   # 업체 소개(웹블로그 '누가 썼는지')
