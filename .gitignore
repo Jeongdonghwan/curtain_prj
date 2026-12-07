@@ -5,3 +5,4 @@ __pycache__
 tsconfig.tsbuildinfo
 .lastmod.json
 .deploy
+public/og/

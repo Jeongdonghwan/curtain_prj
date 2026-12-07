@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getPosts, getPost, postPath, postEncPath, postImage } from '../../../lib/blog';
+import { getPosts, getPost, postPath, postEncPath, postImage, blogMeta } from '../../../lib/blog';
 import { BRAND, BUSINESS, SITE_URL } from '../../../lib/site';
 import { OPEN_PAGES, pagePath, hash, type Page } from '../../../lib/data';
 import { breadcrumbJsonLd, pageListJsonLd } from '../../../lib/jsonld';
@@ -16,8 +16,9 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const p = getPost(params.slug);
   if (!p) return { robots: { index: false } };
   const url = postEncPath(p);
-  return { title: process.env.WEBBLOG && `${p.title} | ${BRAND}`.length > 40 ? p.title : `${p.title} | ${BRAND}`, description: p.description, alternates: { canonical: url },
-    openGraph: { type: 'article', title: p.title, description: p.description, url, publishedTime: p.date, images: [postImage(p)] } };
+  const m = blogMeta(`blog-${p.slug}`, p.title, postImage(p));
+  return { title: process.env.WEBBLOG && `${p.title} | ${BRAND}`.length > 40 ? p.title : `${p.title} | ${BRAND}`, description: p.description, alternates: { canonical: url, types: m.rss },
+    openGraph: { type: 'article', title: p.title, description: p.description, url, publishedTime: p.date, images: m.images }, twitter: m.twitter };
 }
 
 // 글 키워드에 든 단어(암막커튼·롤스크린…)의 지역 페이지 — 서울·경기 시도 + 시군구를 글마다 다르게 돌려 건다

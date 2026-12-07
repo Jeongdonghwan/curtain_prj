@@ -1,4 +1,6 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
+import { getPosts, postPath, postEncPath, postImage, blogMeta } from '../lib/blog';
 import { PRODUCTS, pagePath, pageEncodedPath, regionHubs } from '../lib/data';
 import { BA_KEYS, pageImage } from '../lib/compose';
 import { BRAND, CONTACT, FACTS } from '../lib/site';
@@ -20,7 +22,55 @@ const FAQ = [
   { q: '방문 실측이 되나요?', a: '방문 가능 지역은 지역별 담당자가 무료 실측과 견적 상담을 진행합니다.' },
 ];
 
+// WEBBLOG=1(서브도메인 블로그) 빌드: 메인 첫 화면 + 바로 아래 최근 글. webblog_out.py 가 data-webblog-home 이 있는 index.html 만 남긴다
+const homeMeta = blogMeta('blog-home', `${BRAND} 블로그, 고르기 전에 읽는 글`, '');
+export const metadata: Metadata = process.env.WEBBLOG ? {
+  title: `${BRAND} 블로그 | 커튼·블라인드 고르는 법`,
+  description: `${BRAND}이 쓰는 커튼·블라인드 글. 지역별 시공, 제품 고르는 법, 견적과 실측 전에 알아 둘 것을 정리합니다.`,
+  alternates: { canonical: '/', types: homeMeta.rss },
+  openGraph: { url: '/', images: homeMeta.images },
+  twitter: homeMeta.twitter,
+} : {};
+
+function BlogHome() {
+  const posts = getPosts();
+  return (
+    <main data-webblog-home>
+      <JsonLd data={pageListJsonLd(`${BRAND} 블로그`, posts.slice(0, 30).map((p) => ({ name: p.title, path: postEncPath(p), image: postImage(p) })))} />
+      <section className="hero hero-home">
+        <img className="hero-bg" src="/images/ba-f-after.webp" alt="커튼명장 거실 쉬폰 커튼 시공 사진" fetchPriority="high" />
+        <div className="wrap">
+          <div className="hero-copy">
+            <p className="hero-label">CURTAIN MASTER · BLOG</p>
+            <h1 className="hero-title"><span>{BRAND} 블로그,</span><span>고르기 전에 읽는 글</span></h1>
+            <p className="hero-lead">{BRAND}은 형상기억 맞춤제작 커튼과 블라인드를 만듭니다. 지역별 시공, 제품 고르는 법, 견적 전에 알아 둘 것을 글로 정리합니다.</p>
+            <Actions />
+          </div>
+        </div>
+      </section>
+      <div className="wrap content">
+        <section className="sec">
+          <SectionHead no="01" title="최신 블로그" sub={`${posts.length}편 · 새 글이 위에 옵니다.`} />
+          <ul className="post-list">
+            {posts.slice(0, 20).map((p) => (
+              <li key={p.slug} data-reveal>
+                <Link href={postPath(p)}>
+                  <img src={postImage(p)} alt={p.keyword} loading="lazy" />
+                  <span><small>{p.date.replace(/-/g, '.')}</small><b>{p.title}</b><em>{p.description}</em></span>
+                  <IconArrow />
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p data-reveal><Link href="/blog/" className="more">전체 글 보기 <IconArrow /></Link></p>
+        </section>
+      </div>
+    </main>
+  );
+}
+
 export default function Home() {
+  if (process.env.WEBBLOG) return <BlogHome />;
   const hubs = regionHubs();
   const groups = [
     { key: '암막', title: '암막커튼', note: '침실·아이방. 빛을 거의 다 막는 겉지' },

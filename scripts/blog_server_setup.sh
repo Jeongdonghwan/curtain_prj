@@ -34,7 +34,8 @@ server {
     listen 80;
     server_name $H;
     root $DIR;
-    location = / { return 301 /blog/; }
+    location = / { try_files /index.html @list; }   # 블로그 홈이 없는 사이트는 글 목록으로
+    location @list { return 301 /blog/; }
     location ~ /\.(git|ops) { deny all; }
     location / { try_files \$uri \$uri/ \$uri.html =404; }
     error_page 404 /404.html;

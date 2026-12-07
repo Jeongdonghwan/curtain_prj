@@ -49,4 +49,10 @@ export const postPath = (p: Post) => `/blog/${p.slug}/`;
 export const postEncPath = (p: Post) => `/blog/${encodeURIComponent(p.slug)}/`;
 // 대표 사진 — 커튼 시공 후 사진(1200×900) 6장 중 slug 로 고정 선택 (og·목록·본문 공용). 시공 사례(case-*)는 230px 썸네일이라 안 씀
 const PHOTOS = ['a', 'b', 'c', 'd', 'e', 'f'];
+// WEBBLOG 빌드의 og·트위터·RSS 링크 — scripts/make_og.py 가 public/og/<key>.jpg(1200×630) 를 만든다. 본 사이트 빌드는 손대지 않는다
+export const blogMeta = (key: string, alt: string, fallback: string) => {
+  if (!process.env.WEBBLOG) return { images: [fallback] };
+  const images = [{ url: `/og/${encodeURIComponent(key)}.jpg`, width: 1200, height: 630, alt }];
+  return { images, twitter: { card: 'summary_large_image' as const, title: alt, images }, rss: { 'application/rss+xml': [{ url: '/rss.xml', title: '커튼명장 블로그' }] } };
+};
 export const postImage = (p: Post) => `/images/ba-${PHOTOS[[...p.slug].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % PHOTOS.length]}-after.webp`;
