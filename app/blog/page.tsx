@@ -7,8 +7,8 @@ import { IconArrow, JsonLd } from '../../components/Common';
 
 const m = blogMeta('blog', `${BRAND} 블로그 전체 글`, '/images/ba-a-after.webp');
 export const metadata: Metadata = {
-  title: `커튼 가이드 | 커튼·블라인드 고르는 법과 실측 · ${BRAND}`,
-  description: `${BRAND}이 정리한 커튼·블라인드 가이드. 실측하는 법, 원단 고르는 법, 레일·설치, 세탁과 관리처럼 맞춤 주문 전에 자주 묻는 것들.`,
+  title: process.env.WEBBLOG ? '안양·부천·화성·남양주·김포 커튼·블라인드·롤스크린 맞춤 | 커튼명장' : `커튼 가이드 | 커튼·블라인드 고르는 법과 실측 · ${BRAND}`,
+  description: process.env.WEBBLOG ? '안양·부천·화성·남양주·김포·하남·의정부·파주 커튼·블라인드·롤스크린·암막커튼·방한커튼·커튼설치 전체 글. 실측과 원단 고르는 법, 커튼명장' : `${BRAND}이 정리한 커튼·블라인드 가이드. 실측하는 법, 원단 고르는 법, 레일·설치, 세탁과 관리처럼 맞춤 주문 전에 자주 묻는 것들.`,
   alternates: { canonical: '/blog/', types: m.rss },
   openGraph: { url: '/blog/', images: m.images },
   twitter: m.twitter,
