@@ -5,7 +5,7 @@
 # 맥스페이(ticket_prj, 211 서버)는 Next 가 아니라 개발 폴더에서 정적 생성.
 OPS=/c/side_Prj/_ops
 TODAY=$(TZ=Asia/Seoul date +%F)
-for site in curtain crane leak scalp perfect sunho saemirae screen miso grida woori mnhousing dorothypet_fr wonju dorothypet dorothypet_dg; do
+for site in curtain crane leak scalp perfect sunho saemirae screen miso grida woori mnhousing dorothypet_fr wonju dorothypet dorothypet_gj; do
   [ -f "$OPS/$site/scripts/deploy_blog.sh" ] || continue
   (
     cd "$OPS/$site"

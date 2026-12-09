@@ -18,7 +18,7 @@ sunho_prj xn--289ap00b4mpxd.kr 선호환경
 drainDr_prj draindoctor.co.kr 배관닥터
 drt_fr_prj dorothypetfc.co.kr 도로시펫가맹
 drt_prj dorothypets.co.kr 도로시펫부산
-drtdaegu_prj dorothypetdaegu.co.kr 도로시펫대구
+drtgwangju_prj dorothypetgwangju.co.kr 도로시펫광주
 majum_prj maumsmp.co.kr 마음에점을찍다
 mn_prj xn--9h1bq9kg0b45cb8drua.kr 만능설비박사
 woori_prj xn--zb0b83vh1b30ce7elxk.com 우리배관설비
