@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 웹블로그 14곳(blog.<도메인>, 맥스페이는 211 서버라 제외)을 172.237.20.244 에 연다. DNS 가 이 서버를 가리키는 곳만 처리하고, 나머지는 건너뛴다.
+# 웹블로그 16곳(blog.<도메인>, 맥스페이는 211 서버라 제외)을 172.237.20.244 에 연다. DNS 가 이 서버를 가리키는 곳만 처리하고, 나머지는 건너뛴다.
 # 다시 돌려도 된다(이미 연 곳은 코드만 갱신). 서버에서:
 #   curl -fsSL https://raw.githubusercontent.com/Jeongdonghwan/curtain_prj/main/scripts/blog_server_setup.sh | bash
 set -u
@@ -17,6 +17,8 @@ screen_prj xn--ob0bt8vnwbbul7qo.kr 방충망시공
 sunho_prj xn--289ap00b4mpxd.kr 선호환경
 drainDr_prj draindoctor.co.kr 배관닥터
 drt_fr_prj dorothypetfc.co.kr 도로시펫가맹
+drt_prj dorothypets.co.kr 도로시펫부산
+drtdaegu_prj dorothypetdaegu.co.kr 도로시펫대구
 majum_prj maumsmp.co.kr 마음에점을찍다
 mn_prj xn--9h1bq9kg0b45cb8drua.kr 만능설비박사
 woori_prj xn--zb0b83vh1b30ce7elxk.com 우리배관설비
