@@ -6,6 +6,7 @@ import { BA_KEYS, pageImage } from '../lib/compose';
 import { BRAND, CONTACT, FACTS } from '../lib/site';
 import { faqJsonLd, pageListJsonLd } from '../lib/jsonld';
 import { Actions, BeforeAfter, CallButton, IconArrow, JsonLd, LightScale, SectionHead } from '../components/Common';
+import HomeMoreLinks from '../components/HomeMoreLinks';
 
 const WHY = [
   ['국내 맞춤제작', '가로 사이즈를 고르면 높이는 해피콜 상담 뒤 공간에 맞춰 만듭니다.'],
@@ -153,6 +154,8 @@ export default function Home() {
           <div className="faq">{FAQ.map((f) => <details key={f.q} data-reveal><summary>{f.q}<i /></summary><p>{f.a}</p></details>)}</div>
         </section>
       </div>
+
+      <HomeMoreLinks />
 
       <section className="closing">
         <div className="wrap" data-reveal>
